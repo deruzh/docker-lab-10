@@ -1,4 +1,4 @@
-version: '3'
+# П. 1. Убрали version, чтобы Compose не предупреждал об устаревшем поле.
 services:
   app1:
     build: ./app1
@@ -13,7 +13,8 @@ services:
   nginx:
     build: ./nginx
     ports:
-    - "445:445"
+      # П. 1. 443 вместо 445, чтобы HTTPS открывался без указания порта.
+      - "443:443"
     depends_on:
       - app1
       - app2
